@@ -1,3 +1,6 @@
 {
-  "item.anki.smiles": "Smiles"
+  "item.anki.smiles": "Smiles",
+  "block.anki.orium": "Orium",
+  "item_group.anki.anik": "Anik Group",
+  "block.anki.corner_slope": "Corner Slope"
 }

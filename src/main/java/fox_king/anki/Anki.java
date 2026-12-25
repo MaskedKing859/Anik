@@ -3,8 +3,10 @@
     import com.mojang.logging.LogUtils;
     import net.minecraft.client.Minecraft;
     import net.minecraft.core.registries.Registries;
+    import net.minecraft.network.chat.Component;
     import net.minecraft.world.item.CreativeModeTab;
     import net.minecraft.world.item.CreativeModeTabs;
+    import net.minecraft.world.item.ItemStack;
     import net.minecraft.world.level.block.Blocks;
     import net.minecraftforge.api.distmarker.Dist;
     import net.minecraftforge.common.MinecraftForge;
@@ -23,13 +25,8 @@
     import net.minecraftforge.registries.RegistryObject;
     import org.slf4j.Logger;
 
-    import fox_king.anki.blocks.Modblocks;
-    import fox_king.anki.item.Moditems;
-    import static fox_king.anki.item.Moditems.SMILES;
-    import static fox_king.anki.item.Moditems.ITEMS;
-    import static fox_king.anki.blocks.Modblocks.BLOCKS;
-    import static fox_king.anki.creative.CreativeTab.CREATIVE_MODE_TABS;
-    // import static fox_king.anki.creative.CreativeTab.
+    import static fox_king.anki.item.Moditems.*;
+    import static fox_king.anki.blocks.Modblocks.*;
 
     @Mod(Anki.MODID)
     public class Anki {
@@ -37,15 +34,32 @@
         public static final String MODID = "anki";
         private static final Logger LOGGER = LogUtils.getLogger();
 
+        public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
+                DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
+
+        public static final RegistryObject<CreativeModeTab> ANKI_TAB = CREATIVE_MODE_TABS.register("anki_tab", () -> CreativeModeTab.builder()
+                .title(Component.translatable("item_group." + MODID + ".anki"))
+                .icon(() -> new ItemStack(SMILES.get()))
+                .displayItems((params, output) -> {
+                    output.accept(CUSTOM_ORE.get());
+                    output.accept(SMILES.get());
+                    output.accept(CORNER_SLOPE.get());
+                })
+                .build()
+        );
+
+
         // BUS
         public Anki () {
             IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
             // Register commonSetup for modloading
             modEventBus.addListener(this::commonSetup);
+            modEventBus.addListener(this::addCreative);
 
             BLOCKS.register(modEventBus);
             ITEMS.register(modEventBus);
+            CREATIVE_MODE_TABS.register(modEventBus);
 
             // Register for server and other game events
             MinecraftForge.EVENT_BUS.register(this);
@@ -64,7 +78,13 @@
 
             Config.items.forEach((item) -> LOGGER.info("ITEM >> {}", item.toString()));
         }
-        // CREATIVE TAB HERE
+
+        public void addCreative(BuildCreativeModeTabContentsEvent event) {
+            if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+                event.accept(CORNER_SLOPE.get());
+            }
+
+        }
 
         // You can use SubscribeEvent and let the Event Bus discover methods to call
         @SubscribeEvent

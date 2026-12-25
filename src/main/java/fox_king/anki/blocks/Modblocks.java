@@ -6,8 +6,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -21,15 +19,21 @@ public class Modblocks {
 
     public static final RegistryObject<Block> CORNER_SLOPE =
             BLOCKS.register("corner_slope",
-                    () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
-    /*
-    public static final RegistryObject<Item> CORNER_SLOPE_ITEM =
-            ITEMS.register("corner_slope",
-                    () -> new BlockItem(Modblocks.CORNER_SLOPE.get(), new Item.Properties())); */
+                    () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)
+                            .noOcclusion()
+                    ));
 
     public static final RegistryObject<Block> CUSTOM_ORE =
             BLOCKS.register("orium", () -> new Block(BlockBehaviour.Properties.of()
                     .strength(3.0F, 6.0F)
                     .sound(SoundType.METAL)
             ));
+
+    public static final RegistryObject<Item> CORNER_SLOPE_ITEM =
+            ITEMS.register("corner_slope",
+                    () -> new BlockItem(Modblocks.CORNER_SLOPE.get(), new Item.Properties()));
+
+    public static final RegistryObject<Item> CUSTOM_ORE_ITEM =
+            ITEMS.register("orium",
+                    () -> new BlockItem(Modblocks.CUSTOM_ORE.get(), new Item.Properties()));
 }

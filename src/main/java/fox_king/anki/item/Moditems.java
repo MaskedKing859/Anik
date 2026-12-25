@@ -10,5 +10,6 @@ public class Moditems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
 
-    public static final RegistryObject<Item> SMILES = ITEMS.register("smiles", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> SMILES = ITEMS.register("smiles",
+            () -> new Item(new Item.Properties()));
 }
