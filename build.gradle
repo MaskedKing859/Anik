@@ -87,6 +87,9 @@ minecraft {
             // You can set various levels here.
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
 
             mods {
                 "${mod_id}" {
@@ -139,6 +142,17 @@ sourceSets.each {
 }
 
 repositories {
+
+    maven { url = "https://maven.createmod.net" }                                      // Create, Ponder, Flywheel
+    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
+
+    maven {
+        url = "https://maven.ithundxr.dev/mirror"
+        content {
+            includeGroup "com.tterrag.registrate"
+        }
+    }
+
     exclusiveContent {
         forRepository {
             maven {
@@ -155,8 +169,8 @@ repositories {
 
 dependencies {
     implementation fg.deobf("maven.modrinth:nvQzSEkH:Fsg63VLw")    // Jade
-    //implementation fg.deobf("maven.modrinth:LNytGWDc:8amzvn9x")  // Create
-    //implementation fg.deobf("maven.modrinth:UT2M39wf:LlMxIysb")  // Create: Copycats+
+    implementation fg.deobf("maven.modrinth:LNytGWDc:8amzvn9x")    // Create
+    implementation fg.deobf("maven.modrinth:UT2M39wf:LlMxIysb")    // Create: Copycats+
     implementation fg.deobf("maven.modrinth:u6dRKJwZ:8v3RFqan")    // Just Enough Items
     implementation fg.deobf("maven.modrinth:7tEfOcA7:Jwr2EwNV")    // MezzConfig
     implementation fg.deobf("maven.modrinth:BOHUKqOz:rHGm7e23")    // MezzConfigGUI

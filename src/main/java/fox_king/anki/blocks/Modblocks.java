@@ -9,6 +9,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import fox_king.anki.blocks.CornerSlopeBlock;
 
 import static fox_king.anki.Anki.MODID;
 import static fox_king.anki.item.Moditems.ITEMS;
@@ -19,7 +20,7 @@ public class Modblocks {
 
     public static final RegistryObject<Block> CORNER_SLOPE =
             BLOCKS.register("corner_slope",
-                    () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)
+                    () -> new CornerSlopeBlock(BlockBehaviour.Properties.copy(Blocks.STONE)
                             .noOcclusion()
                     ));
 
